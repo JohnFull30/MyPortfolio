@@ -1,388 +1,180 @@
 import PortfolioLogoLink from "../components/PortfolioLogoLink.js";
 
-const featuredProjects = [
+const apps = [
   {
     id: "routeplanner-card",
     name: "Route Planner",
+    category: "For workdays on the road",
+    status: "In development",
     description:
-      "Plan a multi-stop workday, review the route on a map, and open each destination in Maps.",
-    stack: ["Daily Stops", "Route Map", "Map Navigation"],
-    demoHref: "#/projects/routeplanner",
-    demoLabel: "View Project",
+      "Bring the day’s jobs together, see your stops on a map, and open each destination in your navigation app.",
     image: "/routeplanner-icon.svg",
-    imageAlt: "Route Planner app icon with a connected route mark on a deep green tile",
+    imageAlt: "Route Planner app icon",
+    href: "#/projects/routeplanner",
   },
   {
     id: "leaveontime-card",
     name: "Leave On Time",
+    category: "For getting out the door",
+    status: "In development",
     description:
-      "In development. Plan driving departures from selected Calendar appointments with a saved starting address, Apple Maps driving estimates and a travel buffer.",
-    stack: ["Calendar", "Apple Maps", "Live Activities"],
-    demoHref: "#/projects/leaveontime",
-    demoLabel: "View App",
+      "Plan when to leave for Calendar appointments with driving estimates and a little room for the trip.",
     image: "/leaveontime-icon.png",
-    imageAlt: "Leave On Time clock and departure arrow app icon",
+    imageAlt: "Leave On Time app icon",
+    href: "#/projects/leaveontime",
   },
   {
     id: "habitsquares-card",
     name: "HabitSquares",
+    category: "For everyday routines",
+    status: "In development",
     description:
-      "A SwiftUI habit tracker that connects Apple Reminders with GitHub-style visual progress tracking.",
-    stack: ["SwiftUI", "EventKit", "WidgetKit", "Core Data"],
+      "Connect Apple Reminders to visual habit tracking and see your progress build one day at a time.",
     image: "/habitsquares-app.png",
-    imageAlt: "HabitSquares iPhone app preview",
-    demoHref: "#/projects/habitsquares",
-    githubHref: "https://github.com/JohnFull30",
-    caseStudyHref: "#case-study",
-  },
-  {
-    id: "holistic-herbs-card",
-    name: "Holistic Herbs",
-    description:
-      "A polished e-commerce experience for a wellness brand, focused on product browsing and clean shopping flows.",
-    stack: ["React", "Material UI", "Supabase", "E-commerce"],
-    image: "/holistic-herbs.jpg",
-    imageAlt: "Holistic Herbs storefront preview",
-    demoHref: "https://johnfull30.github.io/holistic-herbs/",
-    githubHref: "https://github.com/JohnFull30/holistic-herbs",
-  },
-  {
-    id: "gotobago-card",
-    name: "GoTobago Tours",
-    description:
-      "A destination-focused travel product concept that packages tours, local context, and booking intent into one experience.",
-    stack: ["HTML", "CSS", "JavaScript", "Responsive Design"],
-    image: "/gotobago.jpg",
-    imageAlt: "GoTobago Tours website preview",
-    demoHref: "https://johnfull30.github.io/gt/",
-    githubHref: "https://github.com/JohnFull30/gt",
-  },
-  {
-    id: "gender-reveal-card",
-    name: "Gender Reveal Countdown",
-    description:
-      "A focused countdown app/demo with a polished moment-based interface and clear event-driven interaction.",
-    stack: ["JavaScript", "HTML", "CSS", "UI Design"],
-    image: "/countdown.jpg",
-    imageAlt: "Gender Reveal Countdown app preview",
-    demoHref: "https://johnfull30.github.io/countdown/",
-    githubHref: "https://github.com/JohnFull30/countdown",
+    imageAlt: "HabitSquares app screen showing habit progress",
+    href: "#/projects/habitsquares",
   },
 ];
 
-const stackGroups = [
-  {
-    title: "Frontend",
-    items: [
-      "React",
-      "JavaScript",
-      "Material UI",
-      "HTML",
-      "CSS",
-      "Responsive Design",
-    ],
-  },
-  {
-    title: "Mobile",
-    items: ["SwiftUI", "iOS", "WidgetKit", "EventKit", "Core Data", "CloudKit"],
-  },
-  {
-    title: "Backend / Tools",
-    items: ["Supabase", "GitHub Pages", "Git", "VS Code", "Xcode"],
-  },
-  {
-    title: "Design",
-    items: [
-      "UI Layout",
-      "Product Thinking",
-      "Photoshop",
-      "Branding",
-      "Landing Pages",
-    ],
-  },
+const earlierWork = [
+  { name: "Holistic Herbs", href: "https://johnfull30.github.io/holistic-herbs/" },
+  { name: "GoTobago Tours", href: "https://johnfull30.github.io/gt/" },
+  { name: "Gender Reveal Countdown", href: "https://johnfull30.github.io/countdown/" },
+  { name: "Farm2Table", href: "https://johnfull30.github.io/f2t/" },
 ];
-
-function openProjectLink(href) {
-  if (href.startsWith("http")) {
-    window.open(href, "_blank", "noreferrer");
-    return;
-  }
-
-  window.location.href = href;
-}
 
 function PortfolioHome() {
   const PUBLIC = process.env.PUBLIC_URL;
 
   return (
-    <div className="portfolio-page">
-      <nav className="nav" id="navbar" aria-label="Portfolio navigation">
-        <PortfolioLogoLink
-          href="#welcome-section"
-          className="nav-logo-link"
-          logoMode="auto"
-        />
+    <div className="portfolio-page studio-home">
+      <nav className="nav" id="navbar" aria-label="Main navigation">
+        <div className="studio-wordmark">
+          <PortfolioLogoLink
+            href="#welcome-section"
+            ariaLabel="Pierre Fuller Labs home"
+            logoAlt="Pierre Fuller Labs mark"
+            className="nav-logo-link"
+            logoMode="auto"
+          />
+          <span>Pierre Fuller Labs</span>
+        </div>
         <ul className="nav-list">
-          <li>
-            <a href="#projects">Work</a>
-          </li>
-          <li>
-            <a href="#skills">Stack</a>
-          </li>
-          <li>
-            <a href="#contact">Contact</a>
-          </li>
+          <li><a href="#apps">Apps</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
 
       <main>
-        <section id="welcome-section" className="welcome-section">
-          <div className="hero-copy">
-            <h1>John Fuller</h1>
-            <p className="hero-subtitle">Frontend & Mobile Developer</p>
-          </div>
-
-          <div className="hero-visual" aria-label="Portfolio project previews">
-            <div className="hero-device">
-              <img
-                src={`${PUBLIC}/habitsquares-app.png`}
-                alt="HabitSquares mobile app screenshot"
-              />
-            </div>
-            <div className="hero-project-chip">
-              <span>Currently Building</span>
-              <strong>HabitSquares</strong>
+        <section id="welcome-section" className="studio-hero">
+          <div className="studio-hero-copy">
+            <p className="section-kicker">Independent app studio</p>
+            <h1>Useful apps for the way you live and work.</h1>
+            <p className="studio-hero-description">
+              Pierre Fuller Labs makes thoughtful mobile apps for everyday
+              routines, plans, and workdays on the move.
+            </p>
+            <div className="studio-hero-actions">
+              <a className="studio-button studio-button-primary" href="#apps">
+                Explore the apps <span aria-hidden="true">↓</span>
+              </a>
+              <p>See what each app does and find its latest updates.</p>
             </div>
           </div>
+
+          <div className="studio-hero-art" aria-label="Apps from Pierre Fuller Labs">
+            <a className="hero-app hero-app-route" href="#/projects/routeplanner" aria-label="Explore Route Planner">
+              <img src={`${PUBLIC}/routeplanner-icon.svg`} alt="" />
+              <span>Route Planner</span>
+            </a>
+            <a className="hero-app hero-app-leave" href="#/projects/leaveontime" aria-label="Explore Leave On Time">
+              <img src={`${PUBLIC}/leaveontime-icon.png`} alt="" />
+              <span>Leave On Time</span>
+            </a>
+            <a className="hero-app hero-app-habits" href="#/projects/habitsquares" aria-label="Explore HabitSquares">
+              <img src={`${PUBLIC}/habitsquares-app.png`} alt="" />
+              <span>HabitSquares</span>
+            </a>
+            <div className="hero-art-glow" aria-hidden="true" />
+          </div>
         </section>
 
-        <section
-          className="currently-building"
-          aria-labelledby="building-title"
-        >
-          <div>
-            <p className="section-kicker">Currently building</p>
-            <h2 id="building-title">HabitSquares</h2>
-          </div>
-          <p>
-            A SwiftUI habit tracker that connects Apple Reminders with
-            GitHub-style visual progress tracking.
-          </p>
-          <a href="#/projects/habitsquares">View the case study</a>
-        </section>
-
-        <section
-          className="currently-building"
-          aria-labelledby="leaveontime-building-title"
-        >
-          <div>
-            <p className="section-kicker">In development</p>
-            <h2 id="leaveontime-building-title">Leave On Time</h2>
-          </div>
-          <p>
-            Plan driving departures from Calendar appointments with a saved
-            starting address, Apple Maps estimates and a travel buffer.
-          </p>
-          <a href="#/projects/leaveontime">View the app</a>
-        </section>
-
-        <section id="projects" className="projects-section">
-          <div className="section-heading">
-            <p className="section-kicker">Featured Projects</p>
-            <h2>Proof of design, product thinking, and shipped interfaces.</h2>
+        <section id="apps" className="studio-apps-section">
+          <div className="studio-section-heading">
+            <p className="section-kicker">The apps</p>
+            <h2>Made to make a useful difference.</h2>
+            <p>
+              Explore what’s in the works. Each app page has its features,
+              support details, privacy information, and beta updates.
+            </p>
           </div>
 
-          <div className="projects-grid">
-            {featuredProjects.map((project) => (
-              <article
-                className="project-card"
-                id={project.id}
-                key={project.name}
-                role="link"
-                tabIndex="0"
-                aria-label={`Open ${project.name}${project.demoLabel ? " overview" : " live demo"}`}
-                onClick={(event) => {
-                  if (event.target.closest("a")) {
-                    return;
-                  }
-
-                  openProjectLink(project.demoHref);
-                }}
-                onKeyDown={(event) => {
-                  if (event.target.closest("a")) {
-                    return;
-                  }
-
-                  if (event.key === "Enter" || event.key === " ") {
-                    event.preventDefault();
-                    openProjectLink(project.demoHref);
-                  }
-                }}
-              >
-                {project.image && (
-                  <div className="project-media">
-                    <img
-                      src={`${PUBLIC}${project.image}`}
-                      alt={project.imageAlt}
-                      className={
-                        ["HabitSquares", "Leave On Time", "Route Planner"].includes(project.name)
-                          ? "project-image-contained"
-                          : ""
-                      }
-                    />
+          <div className="studio-app-grid">
+            {apps.map((app) => (
+              <article className="studio-app-card" id={app.id} key={app.name}>
+                <a className="studio-app-image" href={app.href} aria-label={`Explore ${app.name}`}>
+                  <img src={`${PUBLIC}${app.image}`} alt={app.imageAlt} />
+                </a>
+                <div className="studio-app-copy">
+                  <p className="studio-app-category">{app.category}</p>
+                  <div className="studio-app-title-row">
+                    <h3>{app.name}</h3>
+                    <span className="studio-app-status">{app.status}</span>
                   </div>
-                )}
-
-                <div className="project-content">
-                  <div className="project-card-copy">
-                    <h3>{project.name}</h3>
-                    <p>{project.description}</p>
-                    <ul
-                      className="tech-list"
-                      aria-label={`${project.name} tech stack`}
-                    >
-                      {project.stack.map((tech) => (
-                        <li key={tech}>{tech}</li>
-                      ))}
-                    </ul>
-                  </div>
-                  <div className="project-links">
-                    <a
-                      href={project.demoHref}
-                      target={
-                        project.demoHref.startsWith("http")
-                          ? "_blank"
-                          : undefined
-                      }
-                      rel="noreferrer"
-                    >
-                      {project.demoLabel || "Live Demo"}
-                    </a>
-                    {project.githubHref && (
-                      <a
-                        href={project.githubHref}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        GitHub
-                      </a>
-                    )}
-                    {project.caseStudyHref && (
-                      <a href={project.caseStudyHref} rel="noreferrer">
-                        Case Study
-                      </a>
-                    )}
-                  </div>
+                  <p className="studio-app-description">{app.description}</p>
+                  <a className="studio-app-link" href={app.href}>
+                    Explore {app.name} <span aria-hidden="true">→</span>
+                  </a>
                 </div>
               </article>
             ))}
           </div>
         </section>
 
-        <section id="case-study" className="case-study-section">
-          <div className="section-heading">
-            <p className="section-kicker">Case Study Format</p>
-            <h2>HabitSquares shows how I move from idea to product.</h2>
+        <section id="about" className="studio-about-section">
+          <div>
+            <p className="section-kicker">About the studio</p>
+            <h2>Small studio. Useful ideas. Carefully made apps.</h2>
           </div>
-
-          <div className="case-study-grid">
-            <div>
-              <h3>Problem</h3>
-              <p>
-                Habit tracking often lives apart from the reminder system people
-                already use, creating duplicate work instead of useful momentum.
-              </p>
-            </div>
-            <div>
-              <h3>Goal</h3>
-              <p>
-                Make habit completion visual, calm, and connected to Apple
-                Reminders with a progress model that is easy to understand.
-              </p>
-            </div>
-            <div>
-              <h3>My Role</h3>
-              <p>
-                Product thinking, interface design, SwiftUI implementation,
-                reminder integration, widget planning, and launch preparation.
-              </p>
-            </div>
-            <div>
-              <h3>Key Features</h3>
-              <p>
-                Heatmap progress, multiple habits, required reminders, local
-                storage, widget-ready snapshots, and privacy-first defaults.
-              </p>
-            </div>
-            <div>
-              <h3>What I Learned</h3>
-              <p>
-                Apple framework integration is strongest when the product model
-                stays simple, permission-aware, and clear to the user.
-              </p>
-            </div>
-            <div>
-              <h3>Next Improvements</h3>
-              <p>
-                TestFlight feedback, App Store polish, iCloud sync, onboarding
-                refinement, and more widget layouts.
-              </p>
-            </div>
+          <div className="studio-about-copy">
+            <p>
+              Pierre Fuller Labs is an independent studio founded by John
+              Fuller. I design and build apps around practical problems, with
+              clear interfaces and privacy-conscious choices.
+            </p>
+            <a href="https://github.com/JohnFull30" target="_blank" rel="noreferrer">
+              Follow the work on GitHub <span aria-hidden="true">↗</span>
+            </a>
           </div>
         </section>
 
-        <section id="skills" className="skills-section">
-          <div className="section-heading">
-            <p className="section-kicker">Skills / Stack</p>
-            <h2>Tools I use to design, build, and ship.</h2>
-          </div>
-
-          <div className="skills-grid">
-            {stackGroups.map((group) => (
-              <div className="skill-group" key={group.title}>
-                <h3>{group.title}</h3>
-                <ul>
-                  {group.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
+        <details className="studio-earlier-work">
+          <summary>Earlier web projects</summary>
+          <div className="earlier-work-links">
+            {earlierWork.map((project) => (
+              <a key={project.name} href={project.href} target="_blank" rel="noreferrer">
+                {project.name} <span aria-hidden="true">↗</span>
+              </a>
             ))}
           </div>
-        </section>
+        </details>
 
-        <section id="contact" className="contact-section">
-          <p className="section-kicker">Contact</p>
-          <h2>Interested in working together?</h2>
-          <p>
-            I am open to frontend, product, mobile, and creative technology
-            opportunities.
-          </p>
-          <div className="contact-buttons">
-            <a href="mailto:johnathanfuller0@gmail.com">Email Me</a>
-            <a
-              href="https://github.com/JohnFull30"
-              target="_blank"
-              rel="noreferrer"
-            >
-              View GitHub
-            </a>
-            <a
-              href="https://www.linkedin.com/in/john-fuller-03044322a/"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Connect on LinkedIn
-            </a>
-            <a
-              href={`${PUBLIC}/John-Fuller-Resume.pdf`}
-              target="_blank"
-              rel="noreferrer"
-            >
-              Download Resume
-            </a>
+        <footer id="contact" className="studio-footer">
+          <div>
+            <p className="section-kicker">Stay in touch</p>
+            <h2>Questions or ideas?</h2>
+            <p>Get in touch about an app, beta testing, or working together.</p>
           </div>
-        </section>
+          <div className="studio-footer-links">
+            <a className="studio-button studio-button-primary" href="mailto:support@pierrefullerlabs.com">
+              Email Pierre Fuller Labs
+            </a>
+            <a href="https://www.linkedin.com/in/john-fuller-03044322a/" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a href={`${PUBLIC}/John-Fuller-Resume.pdf`} target="_blank" rel="noreferrer">John Fuller’s resume</a>
+          </div>
+          <p className="studio-copyright">© {new Date().getFullYear()} Pierre Fuller Labs</p>
+        </footer>
       </main>
     </div>
   );
