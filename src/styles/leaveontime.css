@@ -36,11 +36,18 @@
     ),
     var(--surface);
 }
+.leave-on-time-title {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  align-items: center;
+  gap: 1.1rem;
+}
 .leave-on-time-icon {
-  width: 88px;
-  height: 88px;
-  border-radius: 23px;
-  margin-bottom: 1.75rem;
+  width: 80px;
+  height: 80px;
+  border-radius: 21px;
+  margin: 0;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.2);
 }
 .leave-on-time-preview {
   margin: 0;
@@ -108,4 +115,5 @@
   padding-bottom: clamp(2rem, 4vw, 3rem);
 }
 .leave-on-time-preview img { width: min(100%, 240px); }
-.leave-on-time-icon { width: 64px; height: 64px; border-radius: 17px; margin-bottom: 1.25rem; }
+.leave-on-time-title { grid-template-columns: 64px minmax(0, 1fr); gap: 0.8rem; }
+.leave-on-time-icon { width: 64px; height: 64px; border-radius: 17px; }

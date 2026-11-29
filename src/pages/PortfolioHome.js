@@ -13,6 +13,19 @@ const apps = [
     href: "#/projects/routeplanner",
   },
   {
+    id: "countdown-card",
+    name: "Gender Reveal Countdown",
+    category: "For sharing the big moment",
+    status: "Available now",
+    description:
+      "Create a countdown for your celebration and give family and friends a fun way to follow along. Premium features are coming soon.",
+    image: "/countdown.jpg",
+    imageAlt: "Gender Reveal Countdown web app preview",
+    href: "https://johnfull30.github.io/countdown/",
+    linkLabel: "Open Countdown",
+    external: true,
+  },
+  {
     id: "leaveontime-card",
     name: "Leave On Time",
     category: "For getting out the door",
@@ -36,10 +49,9 @@ const apps = [
   },
 ];
 
-const earlierWork = [
+const moreProjects = [
   { name: "Holistic Herbs", href: "https://johnfull30.github.io/holistic-herbs/" },
   { name: "GoTobago Tours", href: "https://johnfull30.github.io/gt/" },
-  { name: "Gender Reveal Countdown", href: "https://johnfull30.github.io/countdown/" },
   { name: "Farm2Table", href: "https://johnfull30.github.io/f2t/" },
 ];
 
@@ -102,29 +114,29 @@ function PortfolioHome() {
 
         <section id="apps" className="studio-apps-section">
           <div className="studio-section-heading">
-            <p className="section-kicker">The apps</p>
-            <h2>Made to make a useful difference.</h2>
+            <p className="section-kicker">Apps and products</p>
+            <h2>Apps and products for everyday life and work.</h2>
             <p>
-              Explore what’s in the works. Each app page has its features,
-              support details, privacy information, and beta updates.
+              Explore what’s available and what’s in development. Product pages
+              include features, support, privacy information, and beta updates.
             </p>
           </div>
 
           <div className="studio-app-grid">
             {apps.map((app) => (
               <article className="studio-app-card" id={app.id} key={app.name}>
-                <a className="studio-app-image" href={app.href} aria-label={`Explore ${app.name}`}>
+                <a className="studio-app-image" href={app.href} aria-label={`${app.external ? "Open" : "Explore"} ${app.name}`} target={app.external ? "_blank" : undefined} rel="noreferrer">
                   <img src={`${PUBLIC}${app.image}`} alt={app.imageAlt} />
                 </a>
                 <div className="studio-app-copy">
                   <p className="studio-app-category">{app.category}</p>
                   <div className="studio-app-title-row">
                     <h3>{app.name}</h3>
-                    <span className="studio-app-status">{app.status}</span>
+                    <span className={`studio-app-status${app.external ? " studio-app-status-live" : ""}`}>{app.status}</span>
                   </div>
                   <p className="studio-app-description">{app.description}</p>
-                  <a className="studio-app-link" href={app.href}>
-                    Explore {app.name} <span aria-hidden="true">→</span>
+                  <a className="studio-app-link" href={app.href} target={app.external ? "_blank" : undefined} rel="noreferrer">
+                    {app.linkLabel || `Explore ${app.name}`} <span aria-hidden="true">{app.external ? "↗" : "→"}</span>
                   </a>
                 </div>
               </article>
@@ -149,16 +161,19 @@ function PortfolioHome() {
           </div>
         </section>
 
-        <details className="studio-earlier-work">
-          <summary>Earlier web projects</summary>
-          <div className="earlier-work-links">
-            {earlierWork.map((project) => (
+        <section className="studio-more-projects" aria-labelledby="more-projects-title">
+          <div>
+            <p className="section-kicker">More from the studio</p>
+            <h2 id="more-projects-title">Other web projects</h2>
+          </div>
+          <div className="more-project-links">
+            {moreProjects.map((project) => (
               <a key={project.name} href={project.href} target="_blank" rel="noreferrer">
                 {project.name} <span aria-hidden="true">↗</span>
               </a>
             ))}
           </div>
-        </details>
+        </section>
 
         <footer id="contact" className="studio-footer">
           <div>

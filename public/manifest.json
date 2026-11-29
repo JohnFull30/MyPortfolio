@@ -1,6 +1,6 @@
 {
-  "short_name": "John Fuller",
-  "name": "John Fuller Portfolio",
+  "short_name": "Pierre Fuller Labs",
+  "name": "Pierre Fuller Labs",
   "icons": [
     {
       "src": "favicon-32x32.png",
@@ -20,6 +20,6 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#16833d",
+  "background_color": "#f7f7fb"
 }

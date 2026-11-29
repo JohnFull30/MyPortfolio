@@ -204,7 +204,7 @@
 
 .studio-app-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.15rem;
   max-width: 1180px;
   margin: 0 auto;
@@ -236,6 +236,7 @@
 .studio-app-title-row { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 0.6rem; }
 .studio-app-title-row h3 { margin: 0; color: var(--text-strong); font-size: 1.35rem; letter-spacing: -0.035em; }
 .studio-app-status { flex: 0 0 auto; padding: 0.32rem 0.55rem; border-radius: 999px; color: var(--text-muted); background: var(--surface-soft); font-size: 0.67rem; font-weight: 700; }
+.studio-app-status-live { color: #116d32; background: rgba(52, 199, 89, 0.14); }
 .studio-app-description { min-height: 5.1rem; margin: 0.75rem 0 1.15rem; color: var(--text-secondary); font-size: 0.94rem; line-height: 1.6; }
 .studio-app-link { margin-top: auto; color: #16833d !important; font-size: 0.92rem; font-weight: 730; }
 .studio-app-link span { display: inline-block; margin-left: 0.25rem; transition: transform 160ms ease; }
@@ -255,18 +256,20 @@
 .studio-about-copy p { margin: 0; color: var(--text-secondary); font-size: 1.05rem; line-height: 1.75; }
 .studio-about-copy a { display: inline-flex; gap: 0.4rem; margin-top: 1.2rem; color: #16833d !important; font-weight: 700; }
 
-.studio-earlier-work {
-  max-width: 1120px;
-  margin: 0 auto 4rem;
-  padding: 1.1rem 1.25rem;
-  border-top: 1px solid var(--surface-border);
-  border-bottom: 1px solid var(--surface-border);
+.studio-more-projects {
+  display: flex;
+  max-width: 1180px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 6vw, 6rem) 4rem;
 }
-
-.studio-earlier-work summary { width: fit-content; color: var(--text-secondary); cursor: pointer; font-size: 0.9rem; font-weight: 650; }
-.earlier-work-links { display: flex; flex-wrap: wrap; gap: 0.8rem 1.4rem; padding-top: 1rem; }
-.earlier-work-links a { color: var(--text-muted); font-size: 0.88rem; }
-.earlier-work-links a:hover { color: #16833d; }
+.studio-more-projects .section-kicker { margin-bottom: 0.4rem; }
+.studio-more-projects h2 { margin: 0; color: var(--text-secondary); font-size: 1.1rem; font-weight: 650; }
+.more-project-links { display: flex; flex-wrap: wrap; gap: 0.55rem; justify-content: flex-end; }
+.more-project-links a { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.6rem 0.8rem; border: 1px solid var(--surface-border); border-radius: 999px; color: var(--text-muted); background: var(--surface-soft); font-size: 0.78rem; font-weight: 600; transition: color 150ms ease, border-color 150ms ease; }
+.more-project-links a:hover { border-color: rgba(52, 199, 89, 0.5); color: #16833d; }
 
 .studio-footer {
   display: grid;
@@ -292,7 +295,8 @@
   .studio-home .nav-list a:focus-visible,
   .studio-app-link,
   .studio-about-copy a,
-  .earlier-work-links a:hover { color: #63dc82 !important; }
+  .more-project-links a:hover { color: #63dc82 !important; }
+  .studio-app-status-live { color: #a6f5b6; background: rgba(99, 220, 130, 0.18); }
   .studio-button-primary { color: #07110b !important; background: #63dc82; }
   .studio-button-primary:hover { background: #7ce995; }
 }
@@ -301,7 +305,7 @@
   .studio-hero { grid-template-columns: 1fr; gap: 0.5rem; min-height: auto; padding-top: 5rem; }
   .studio-hero-copy { max-width: 760px; }
   .studio-hero-art { width: min(100%, 540px); min-height: 360px; margin: 0 auto; }
-  .studio-app-grid { grid-template-columns: 1fr; max-width: 560px; }
+  .studio-app-grid { max-width: 760px; }
   .studio-app-image { height: 260px; }
   .studio-app-description { min-height: 0; }
   .studio-about-section { grid-template-columns: 1fr; gap: 1.2rem; }
@@ -329,7 +333,12 @@
   .studio-section-heading { margin-bottom: 2rem; }
   .studio-app-image { height: 220px; }
   .studio-about-section { padding: 4.5rem 1.25rem; }
-  .studio-earlier-work { margin-inline: 1.1rem; }
+  .studio-more-projects { align-items: flex-start; flex-direction: column; gap: 1rem; padding-inline: 1.25rem; }
+  .more-project-links { justify-content: flex-start; }
   .studio-footer { padding: 3.5rem 1.25rem 1.25rem; }
   .studio-footer-links { align-items: flex-start; flex-direction: column; }
+}
+
+@media (max-width: 620px) {
+  .studio-app-grid { grid-template-columns: 1fr; max-width: 560px; }
 }

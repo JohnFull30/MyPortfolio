@@ -32,14 +32,16 @@ export function LeaveOnTimePage() {
       <section className="product-hero">
         <div className="product-hero-copy">
           <p className="eyebrow">iOS departure planner · In development</p>
-          <img
-            className="leave-on-time-icon"
-            src={`${process.env.PUBLIC_URL}/leaveontime-icon.png`}
-            alt=""
-            width="88"
-            height="88"
-          />
-          <h1>Leave On Time</h1>
+          <div className="leave-on-time-title">
+            <img
+              className="leave-on-time-icon"
+              src={`${process.env.PUBLIC_URL}/leaveontime-icon.png`}
+              alt=""
+              width="88"
+              height="88"
+            />
+            <h1>Leave On Time</h1>
+          </div>
           <p className="product-subtitle">
             Make room for the drive before your next appointment.
           </p>
