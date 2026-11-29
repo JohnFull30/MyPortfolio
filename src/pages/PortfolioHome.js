@@ -43,8 +43,8 @@ const apps = [
     status: "In development",
     description:
       "Connect Apple Reminders to visual habit tracking and see your progress build one day at a time.",
-    image: "/habitsquares-app.png",
-    imageAlt: "HabitSquares app screen showing habit progress",
+    image: "/habitsquares-icon.png",
+    imageAlt: "HabitSquares app icon with a green progress grid",
     href: "#/projects/habitsquares",
   },
 ];
@@ -105,7 +105,7 @@ function PortfolioHome() {
               <span>Leave On Time</span>
             </a>
             <a className="hero-app hero-app-habits" href="#/projects/habitsquares" aria-label="Explore HabitSquares">
-              <img src={`${PUBLIC}/habitsquares-app.png`} alt="" />
+              <img src={`${PUBLIC}/habitsquares-icon.png`} alt="" />
               <span>HabitSquares</span>
             </a>
             <div className="hero-art-glow" aria-hidden="true" />
