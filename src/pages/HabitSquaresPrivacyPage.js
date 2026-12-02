@@ -1,3 +1,4 @@
+import { BetaPrivacyNotice } from "./BetaPages";
 import ProductNav from "../components/ProductNav";
 import { habitsquaresEmail } from "../constants/habitsquares";
 
@@ -9,12 +10,13 @@ function HabitSquaresPrivacyPage() {
       <section className="legal-card">
         <p className="eyebrow">HabitSquares</p>
         <h1>HabitSquares Privacy Policy</h1>
-        <p className="legal-date">Effective Date: May 8, 2026</p>
+        <p className="legal-date">Effective Date: December 1, 2026</p>
 
         <div className="legal-content">
+          <BetaPrivacyNotice />
           <p>
             HabitSquares is designed as a local-first habit tracking app.
-            HabitSquares does not collect, sell, rent, or share personal data.
+            The HabitSquares app does not collect, sell, rent, or share personal data. Website beta registrations are covered separately in this policy.
           </p>
 
           <p>

@@ -68,3 +68,7 @@ This section has moved here: [https://facebook.github.io/create-react-app/docs/d
 ### `npm run build` fails to minify
 
 This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+
+## Beta tester registration
+
+See [beta setup and management](docs/BETA_REGISTRATION.md) for the dedicated Supabase project, migrations, secure intake function, public build settings, app availability configuration, tester CSV exports, manual TestFlight statuses, and live verification checklist. Server secrets never belong in React environment variables.

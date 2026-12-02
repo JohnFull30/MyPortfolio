@@ -73,6 +73,7 @@ function PortfolioHome() {
         </div>
         <ul className="nav-list">
           <li><a href="#apps">Apps</a></li>
+          <li><a href="#/beta">Join the Beta</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>

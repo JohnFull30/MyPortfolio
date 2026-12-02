@@ -1,3 +1,4 @@
+import { BetaPrivacyNotice } from "./BetaPages";
 import ProductNav from "../components/ProductNav";
 import SupportItem from "../components/SupportItem";
 
@@ -119,8 +120,9 @@ export function RoutePlannerPrivacyPage() {
       <section className="legal-card">
         <p className="eyebrow">Route Planner</p>
         <h1>Route Planner Privacy Policy</h1>
-        <p className="legal-date">Effective date: November 21, 2026</p>
+        <p className="legal-date">Effective date: December 1, 2026</p>
         <div className="legal-content">
+          <BetaPrivacyNotice />
           {privacySections.map(([title, content]) => (
             <section key={title}>
               <h2>{title}</h2>

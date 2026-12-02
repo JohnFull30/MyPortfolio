@@ -1,16 +1,10 @@
-import BetaInterestForm, { scrollToBetaInterest } from "../components/BetaInterestForm";
+import BetaInterestForm from "../components/BetaInterestForm";
 import ProductNav from "../components/ProductNav";
-import HeatmapPreview from "../components/HeatmapPreview";
 import PreviewPanel from "../components/PreviewPanel";
 import StepCard from "../components/StepCard";
-import RoadmapColumn from "../components/RoadMapColumn";
 
 import {
-  habitsquaresEmail,
   habitSquaresFeatures,
-  habitSquaresTechStack,
-  habitSquaresCurrentRoadmapItems,
-  habitSquaresNextRoadmapItems,
 } from "../constants/habitsquares";
 
 function HabitSquaresPage() {
@@ -22,7 +16,7 @@ function HabitSquaresPage() {
 
       <section className="product-hero">
         <div className="product-hero-copy">
-          <p className="eyebrow">iOS habit tracker · Portfolio case study</p>
+          <p className="eyebrow">iOS habit tracker</p>
           <h1>HabitSquares</h1>
           <p className="product-subtitle">
             A visual habit tracker powered by Apple Reminders.
@@ -34,11 +28,8 @@ function HabitSquaresPage() {
           </p>
 
           <div className="product-actions">
-            <a href="#demo" className="primary-button">
-              View Demo
-            </a>
-            <button type="button" onClick={scrollToBetaInterest} className="secondary-button">
-              Request beta access
+            <button type="button" className="primary-button" onClick={() => document.getElementById("demo")?.scrollIntoView({ behavior: "smooth" })}>
+              Explore the app
             </button>
             <a href="#/projects/habitsquares/privacy" className="text-button">
               Privacy Policy
@@ -46,37 +37,18 @@ function HabitSquaresPage() {
           </div>
         </div>
 
-        <div className="hero-device-card">
-          <div className="app-icon-card">
-            <span>HabitSquares</span>
-          </div>
-
-          <div className="floating-habit-card">
-            <div>
-              <h3>Drink Water</h3>
-              <p>No reminders</p>
-            </div>
-            <HeatmapPreview />
-          </div>
-
-          <div className="floating-habit-card offset">
-            <div>
-              <h3>Take A Walk</h3>
-              <p>1 left</p>
-            </div>
-            <HeatmapPreview variant="sparse" />
-          </div>
-        </div>
+        <figure className="app-screenshot">
+          <img src={`${PUBLIC}/habitsquares-app.png`} alt="HabitSquares showing habit heatmaps and the Add Habit button." />
+          <figcaption>In the app · Your habits at a glance</figcaption>
+        </figure>
       </section>
-      <BetaInterestForm appName="HabitSquares" recipient={habitsquaresEmail} />
 
       <section id="demo" className="product-section">
         <div className="section-heading">
           <p className="eyebrow">Preview</p>
-          <h2>Designed to feel calm, visual, and native to iOS.</h2>
+          <h2>See your habits take shape.</h2>
           <p>
-            HabitSquares turns everyday reminder completion into a simple visual
-            record of consistency.
+            Your habits and the reminders behind them.
           </p>
         </div>
 
@@ -88,8 +60,8 @@ function HabitSquaresPage() {
           />
           <PreviewPanel
             image={`${PUBLIC}/habitsquares-widgets.png`}
-            title="Today widget"
-            description="Keep habit progress visible from the Home Screen with lightweight widget snapshots."
+            title="Home Screen widgets"
+            description="Keep habit progress visible from the Home Screen."
           />
         </div>
       </section>
@@ -113,10 +85,11 @@ function HabitSquaresPage() {
         </div>
       </section>
 
+
       <section className="product-section">
         <div className="section-heading">
           <p className="eyebrow">Features</p>
-          <h2>Built like a real product, not just a demo.</h2>
+          <h2>Small details for everyday progress.</h2>
         </div>
 
         <div className="feature-grid">
@@ -151,67 +124,16 @@ function HabitSquaresPage() {
         </div>
       </section>
 
-      <section className="product-section split-section">
-        <div>
-          <p className="eyebrow">Built with</p>
-          <h2>Apple frameworks with a local-first architecture.</h2>
-          <p>
-            The app demonstrates SwiftUI product design, persistence,
-            permissions, Apple Reminders integration, widgets, and App Store
-            readiness.
-          </p>
-        </div>
-
-        <div className="tech-grid">
-          {habitSquaresTechStack.map((tech) => (
-            <span key={tech}>{tech}</span>
-          ))}
-        </div>
-      </section>
-
-      <section className="product-section case-study-card">
-        <p className="eyebrow">Why I built it</p>
-        <h2>Habit tracking should feel visual and connected to real life.</h2>
-        <p>
-          I built HabitSquares to make habit tracking feel visual, calm, and
-          connected to the reminders people already use. Instead of checking off
-          habits in a separate system, HabitSquares can connect to Apple
-          Reminders and turn progress into a simple heatmap.
-        </p>
-        <p>
-          As a portfolio project, it highlights product thinking, SwiftUI
-          development, local persistence, Apple framework integration, widget
-          architecture, privacy-focused design, and App Store launch planning.
-        </p>
-      </section>
-
-      <section className="product-section roadmap-section">
-        <div>
-          <p className="eyebrow">Roadmap</p>
-          <h2>Close to launch, built to grow carefully.</h2>
-        </div>
-
-        <div className="roadmap-grid">
-          <RoadmapColumn
-            title="Current"
-            items={habitSquaresCurrentRoadmapItems}
-          />
-          <RoadmapColumn title="Next" items={habitSquaresNextRoadmapItems} />
-        </div>
-      </section>
+      <BetaInterestForm appId="habitsquares" />
 
       <section className="product-cta">
-        <p className="eyebrow">TestFlight</p>
-        <h2>Want to test HabitSquares?</h2>
+        <p className="eyebrow">Help &amp; privacy</p>
+        <h2>Questions about HabitSquares?</h2>
         <p>
-          HabitSquares is preparing for TestFlight feedback before the App Store
-          launch.
+          Find help or read how HabitSquares handles your data.
         </p>
 
         <div className="product-actions centered">
-          <button type="button" onClick={scrollToBetaInterest} className="primary-button">
-            Request beta access
-          </button>
           <a
             href="#/projects/habitsquares/support"
             className="secondary-button"

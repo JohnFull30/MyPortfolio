@@ -1,4 +1,5 @@
-import BetaInterestForm, { scrollToBetaInterest } from "../components/BetaInterestForm";
+import { BetaPrivacyNotice } from "./BetaPages";
+import BetaInterestForm from "../components/BetaInterestForm";
 import ProductNav from "../components/ProductNav";
 import SupportItem from "../components/SupportItem";
 import StepCard from "../components/StepCard";
@@ -51,8 +52,8 @@ export function LeaveOnTimePage() {
             estimates and a travel buffer.
           </p>
           <div className="product-actions">
-            <button type="button" className="primary-button" onClick={scrollToBetaInterest}>Request beta access</button>
-            <a className="primary-button" href={`${leaveOnTimeRoot}/support`}>
+            <button type="button" className="primary-button" onClick={() => document.getElementById("leave-on-time-how")?.scrollIntoView({ behavior: "smooth" })}>How it works</button>
+            <a className="secondary-button" href={`${leaveOnTimeRoot}/support`}>
               Support
             </a>
             <a className="secondary-button" href={`${leaveOnTimeRoot}/privacy`}>
@@ -63,17 +64,14 @@ export function LeaveOnTimePage() {
         <figure className="leave-on-time-preview">
           <img
             src={`${process.env.PUBLIC_URL}/leaveontime-setup.png`}
-            alt="Leave On Time setup screen asking for a starting address, with departure notification controls and Departure, Calendar, History and Settings tabs."
-            width="1206"
-            height="2622"
+            alt="Leave On Time starting address setup screen."
           />
           <figcaption>
             From the development app · Starting address setup
           </figcaption>
         </figure>
       </section>
-      <BetaInterestForm appName="Leave On Time" recipient={supportEmail} />
-      <section className="product-section split-section">
+      <section id="leave-on-time-how" className="product-section split-section">
         <div>
           <p className="eyebrow">How it works</p>
           <h2>Your day, with room to breathe.</h2>
@@ -102,6 +100,7 @@ export function LeaveOnTimePage() {
           />
         </div>
       </section>
+
       <section className="product-section">
         <div className="section-heading">
           <p className="eyebrow">Planned features</p>
@@ -153,6 +152,8 @@ export function LeaveOnTimePage() {
           </p>
         </div>
       </section>
+      <BetaInterestForm appId="leaveontime" />
+
       <section className="product-cta">
         <p className="eyebrow">In development</p>
         <h2>Follow the plan, with time to spare.</h2>
@@ -280,9 +281,10 @@ export function LeaveOnTimePrivacyPage() {
         <p className="eyebrow">Leave On Time</p>
         <h1>Leave On Time Privacy Policy</h1>
         <p className="legal-date">
-          Effective date: November 14, 2026
+          Effective date: December 1, 2026
         </p>
         <div className="legal-content">
+          <BetaPrivacyNotice />
           {privacySections.map(([title, content]) => (
             <section key={title}>
               <h2>{title}</h2>

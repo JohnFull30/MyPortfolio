@@ -1,0 +1,4 @@
+project_id = "pierre-fuller-labs-beta"
+
+[functions.beta-register]
+verify_jwt = false

@@ -1,3 +1,4 @@
+import { BetaPage, BetaPrivacyPage } from "./pages/BetaPages";
 import { useEffect, useLayoutEffect, useState } from "react";
 import "./App.css";
 
@@ -69,6 +70,8 @@ function App() {
 
   useLayoutEffect(() => {
     if (
+      normalizedRoute === "/beta" ||
+      normalizedRoute === "/privacy" ||
       isHabitSquaresRoute ||
       normalizedRoute.startsWith("/projects/leaveontime") ||
       normalizedRoute.startsWith("/projects/routeplanner")
@@ -76,6 +79,9 @@ function App() {
       window.scrollTo({ top: 0, left: 0, behavior: "auto" });
     }
   }, [isHabitSquaresRoute, normalizedRoute]);
+
+  if (normalizedRoute === "/beta") return <BetaPage />;
+  if (normalizedRoute === "/privacy") return <BetaPrivacyPage />;
 
   if (normalizedRoute === "/projects/habitsquares") {
     return (

@@ -1,0 +1,5 @@
+[
+  { "id": "habitsquares", "name": "HabitSquares", "acceptingTesters": true },
+  { "id": "leaveontime", "name": "Leave On Time", "acceptingTesters": true },
+  { "id": "routeplanner", "name": "Route Planner", "acceptingTesters": true }
+]

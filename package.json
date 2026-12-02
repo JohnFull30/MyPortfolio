@@ -21,7 +21,9 @@
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "beta:config": "node scripts/sync-beta-config.js",
+    "prebuild": "node scripts/sync-beta-config.js"
   },
   "eslintConfig": {
     "extends": [

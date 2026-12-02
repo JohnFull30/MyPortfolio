@@ -21,3 +21,9 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# Backend credentials and local CLI state
+.env
+supabase/.env*
+supabase/.temp/
+supabase/.branches/
