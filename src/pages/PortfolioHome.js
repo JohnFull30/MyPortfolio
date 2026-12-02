@@ -89,9 +89,8 @@ function PortfolioHome() {
               routines, plans, and workdays on the move.
             </p>
             <div className="studio-hero-actions">
-              <a className="studio-button studio-button-primary" href="#apps">
-                Explore the apps <span aria-hidden="true">↓</span>
-              </a>
+              <a className="studio-button studio-button-primary" href="#/beta">Join the Beta</a>
+              <a className="studio-button studio-button-explore" href="#apps">Explore the apps</a>
               <p>See what each app does and find its latest updates.</p>
             </div>
           </div>

@@ -1,4 +1,4 @@
-import BetaInterestForm from "../components/BetaInterestForm";
+import BetaInterestForm, { scrollToBetaInterest } from "../components/BetaInterestForm";
 import ProductNav from "../components/ProductNav";
 import StepCard from "../components/StepCard";
 
@@ -6,8 +6,9 @@ const PUBLIC = process.env.PUBLIC_URL;
 
 export default function RoutePlannerPage() {
   return (
-    <main className="product-page route-planner-page">
+    <main className="product-page route-planner-page beta-signup-page">
       <ProductNav
+        onJoinBeta={scrollToBetaInterest}
         logoLinkProps={{ href: "#/" }}
         links={[
           { href: "#/projects/routeplanner", label: "Route Planner" },
@@ -35,7 +36,8 @@ export default function RoutePlannerPage() {
             a map, and open each destination in Maps when it’s time to go.
           </p>
           <div className="product-actions">
-            <button type="button" className="primary-button" onClick={() => document.getElementById("route-planner-how")?.scrollIntoView({ behavior: "smooth" })}>How it works</button>
+            <button type="button" className="primary-button" onClick={scrollToBetaInterest}>Join the Beta</button>
+            <button type="button" className="secondary-button" onClick={() => document.getElementById("route-planner-how")?.scrollIntoView({ behavior: "smooth" })}>How it works</button>
             <a className="secondary-button" href="#/projects/routeplanner/support">
               Get support
             </a>

@@ -1,4 +1,4 @@
-import BetaInterestForm from "../components/BetaInterestForm";
+import BetaInterestForm, { scrollToBetaInterest } from "../components/BetaInterestForm";
 import ProductNav from "../components/ProductNav";
 import PreviewPanel from "../components/PreviewPanel";
 import StepCard from "../components/StepCard";
@@ -11,8 +11,8 @@ function HabitSquaresPage() {
   const PUBLIC = process.env.PUBLIC_URL;
 
   return (
-    <main className="product-page">
-      <ProductNav />
+    <main className="product-page beta-signup-page">
+      <ProductNav onJoinBeta={scrollToBetaInterest} />
 
       <section className="product-hero">
         <div className="product-hero-copy">
@@ -28,7 +28,8 @@ function HabitSquaresPage() {
           </p>
 
           <div className="product-actions">
-            <button type="button" className="primary-button" onClick={() => document.getElementById("demo")?.scrollIntoView({ behavior: "smooth" })}>
+            <button type="button" className="primary-button" onClick={scrollToBetaInterest}>Join the Beta</button>
+            <button type="button" className="secondary-button" onClick={() => document.getElementById("demo")?.scrollIntoView({ behavior: "smooth" })}>
               Explore the app
             </button>
             <a href="#/projects/habitsquares/privacy" className="text-button">

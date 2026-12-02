@@ -343,3 +343,7 @@
 @media (max-width: 620px) {
   .studio-app-grid { grid-template-columns: 1fr; max-width: 560px; }
 }
+
+.studio-hero-actions { flex-wrap: wrap; }
+.studio-button-explore { color: var(--text-primary); border-color: var(--surface-border); }
+.studio-hero-actions p { flex-basis: 100%; max-width: none; }

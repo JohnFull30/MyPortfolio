@@ -1,5 +1,5 @@
 import { BetaPrivacyNotice } from "./BetaPages";
-import BetaInterestForm from "../components/BetaInterestForm";
+import BetaInterestForm, { scrollToBetaInterest } from "../components/BetaInterestForm";
 import ProductNav from "../components/ProductNav";
 import SupportItem from "../components/SupportItem";
 import StepCard from "../components/StepCard";
@@ -28,8 +28,8 @@ function FooterLinks() {
 
 export function LeaveOnTimePage() {
   return (
-    <main className="product-page leave-on-time-page">
-      <ProductNav links={links} />
+    <main className="product-page leave-on-time-page beta-signup-page">
+      <ProductNav links={links} onJoinBeta={scrollToBetaInterest} />
       <section className="product-hero">
         <div className="product-hero-copy">
           <p className="eyebrow">iOS departure planner · In development</p>
@@ -52,7 +52,8 @@ export function LeaveOnTimePage() {
             estimates and a travel buffer.
           </p>
           <div className="product-actions">
-            <button type="button" className="primary-button" onClick={() => document.getElementById("leave-on-time-how")?.scrollIntoView({ behavior: "smooth" })}>How it works</button>
+            <button type="button" className="primary-button" onClick={scrollToBetaInterest}>Join the Beta</button>
+            <button type="button" className="secondary-button" onClick={() => document.getElementById("leave-on-time-how")?.scrollIntoView({ behavior: "smooth" })}>How it works</button>
             <a className="secondary-button" href={`${leaveOnTimeRoot}/support`}>
               Support
             </a>
