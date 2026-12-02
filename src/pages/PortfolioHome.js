@@ -49,12 +49,6 @@ const apps = [
   },
 ];
 
-const moreProjects = [
-  { name: "Holistic Herbs", href: "https://johnfull30.github.io/holistic-herbs/" },
-  { name: "GoTobago Tours", href: "https://johnfull30.github.io/gt/" },
-  { name: "Farm2Table", href: "https://johnfull30.github.io/f2t/" },
-];
-
 function PortfolioHome() {
   const PUBLIC = process.env.PUBLIC_URL;
 
@@ -146,34 +140,19 @@ function PortfolioHome() {
 
         <section id="about" className="studio-about-section">
           <div>
-            <p className="section-kicker">About the studio</p>
-            <h2>Small studio. Useful ideas. Carefully made apps.</h2>
+            <p className="section-kicker">Our mission</p>
+            <h2>Useful technology. Thoughtfully made.</h2>
           </div>
           <div className="studio-about-copy">
             <p>
-              Pierre Fuller Labs is an independent studio founded by John
-              Fuller. I design and build apps around practical problems, with
-              clear interfaces and privacy-conscious choices.
+              Pierre Fuller Labs builds useful apps that make everyday routines,
+              planning, and work simpler. Our mission is to solve practical
+              problems through clear design, dependable tools, and
+              privacy-conscious choices.
             </p>
-            <a href="https://github.com/JohnFull30" target="_blank" rel="noreferrer">
-              Follow the work on GitHub <span aria-hidden="true">↗</span>
-            </a>
           </div>
         </section>
 
-        <section className="studio-more-projects" aria-labelledby="more-projects-title">
-          <div>
-            <p className="section-kicker">More from the studio</p>
-            <h2 id="more-projects-title">Other web projects</h2>
-          </div>
-          <div className="more-project-links">
-            {moreProjects.map((project) => (
-              <a key={project.name} href={project.href} target="_blank" rel="noreferrer">
-                {project.name} <span aria-hidden="true">↗</span>
-              </a>
-            ))}
-          </div>
-        </section>
 
         <footer id="contact" className="studio-footer">
           <div>
@@ -185,8 +164,6 @@ function PortfolioHome() {
             <a className="studio-button studio-button-primary" href="mailto:support@pierrefullerlabs.com">
               Email Pierre Fuller Labs
             </a>
-            <a href="https://www.linkedin.com/in/john-fuller-03044322a/" target="_blank" rel="noreferrer">LinkedIn</a>
-            <a href={`${PUBLIC}/John-Fuller-Resume.pdf`} target="_blank" rel="noreferrer">John Fuller’s resume</a>
           </div>
           <p className="studio-copyright">© {new Date().getFullYear()} Pierre Fuller Labs</p>
         </footer>

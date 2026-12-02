@@ -238,7 +238,7 @@ export function LeaveOnTimeSupportPage() {
 const privacySections = [
   [
     "About this app",
-    "Leave On Time is published by John Fuller under the Pierre Fuller Labs brand. It helps you plan driving departures for Calendar appointments. The app has no account system, advertising or third-party analytics SDK. We do not operate an app server that receives your calendar details, photos, messages or departure history.",
+    "Leave On Time is published by Pierre Fuller Labs. It helps you plan driving departures for Calendar appointments. The app has no account system, advertising or third-party analytics SDK. We do not operate an app server that receives your calendar details, photos, messages or departure history.",
   ],
   [
     "Calendar and local storage",
@@ -270,7 +270,7 @@ const privacySections = [
   ],
   [
     "Support and TestFlight feedback",
-    "If you contact support, John Fuller receives the email address, message, attachments and diagnostics you choose to provide. Only John Fuller accesses support and beta feedback, using it to respond, troubleshoot and improve the app. Support email is handled through Cloudflare forwarding and Gmail and is deleted within 12 months after the issue is resolved. You can request deletion of support correspondence using the contact below. If you participate in TestFlight, Apple automatically collects and shares crash logs and beta usage information with the publisher, including device and build details. Apple also shares feedback and screenshots you submit. Your name and email address may be included depending on the invitation and feedback you provide. Apple controls retention of TestFlight records; deletion is subject to the controls Apple makes available. Avoid sharing private Calendar content or photos unless you intend to include them.",
+    "If you contact support, Pierre Fuller Labs receives the email address, message, attachments and diagnostics you choose to provide. Only authorized Pierre Fuller Labs personnel access support and beta feedback, using it to respond, troubleshoot and improve the app. Support email is handled through Cloudflare forwarding and Gmail and is deleted within 12 months after the issue is resolved. You can request deletion of support correspondence using the contact below. If you participate in TestFlight, Apple automatically collects and shares crash logs and beta usage information with the publisher, including device and build details. Apple also shares feedback and screenshots you submit. Your name and email address may be included depending on the invitation and feedback you provide. Apple controls retention of TestFlight records; deletion is subject to the controls Apple makes available. Avoid sharing private Calendar content or photos unless you intend to include them.",
   ],
 ];
 

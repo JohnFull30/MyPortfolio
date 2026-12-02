@@ -1,4 +1,4 @@
-function ThemeLogo({ alt = "John Fuller logo", className = "", mode = "auto" }) {
+function ThemeLogo({ alt = "Pierre Fuller Labs logo", className = "", mode = "auto" }) {
   const PUBLIC = process.env.PUBLIC_URL;
   const classes = ["theme-logo", className, mode === "light" ? "theme-logo--light" : ""]
     .filter(Boolean)

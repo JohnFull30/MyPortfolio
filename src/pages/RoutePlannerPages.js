@@ -55,7 +55,7 @@ const supportItems = [
 const privacySections = [
   [
     "Who publishes Route Planner",
-    "Route Planner is published by John Fuller under the Pierre Fuller Labs brand. This policy describes the Route Planner mobile app and its related features. It is effective November 21, 2026.",
+    "Route Planner is published by Pierre Fuller Labs. This policy describes the Route Planner mobile app and its related features. It is effective December 1, 2026.",
   ],
   [
     "Information saved on your device",

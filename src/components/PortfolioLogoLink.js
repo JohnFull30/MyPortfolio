@@ -2,8 +2,8 @@ import ThemeLogo from "./ThemeLogo.js";
 
 function PortfolioLogoLink({
   href = "/",
-  ariaLabel = "John Fuller portfolio home",
-  logoAlt = "John Fuller logo",
+  ariaLabel = "Pierre Fuller Labs home",
+  logoAlt = "Pierre Fuller Labs logo",
   className = "",
   logoClassName = "",
   logoMode = "auto",
