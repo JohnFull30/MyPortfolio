@@ -8,6 +8,8 @@ Origin restrictions are browser protection, not authentication: non-browser clie
 
 ## Dedicated project setup
 
+Completed project: `tqinpwdeiwlaaslignlp` (Pierre Fuller Labs Beta). The migration, function, origins, rate-limit salt and Turnstile secret are configured. The following steps document reproduction and maintenance.
+
 Do not link or migrate Countdown, Stripe, HolisticHerbs, or other unrelated projects.
 
 1. Create/select a dedicated Labs beta project. Record its reference and URL. Start with free/test resources; do not enable billing automatically.
@@ -30,7 +32,7 @@ Edit `src/config/betaApps.json`: unique stable ID, display name and `acceptingTe
 
 ## Tester management
 
-Use the dedicated project's Table Editor to filter `beta_testers` by `app_id` and `status = pending`. Export only name/email columns for Apple; `docs/beta-management.sql` provides the query. Keep a private snapshot of exported tester IDs so only actually invited people are marked invited. Confirm the current App Store Connect import template before uploading. Some Apple templates use Email, First Name, Last Name; match the downloaded template. Do not export consent or internal timestamps to Apple.
+Use the dedicated project's Table Editor to filter `beta_testers` by `app_id` and `status = pending`. Export only name/email columns for Apple; `docs/beta-management.sql` provides the query. Keep a private snapshot of exported tester IDs so only actually invited people are marked invited. Confirm the current App Store Connect import template before uploading. Match the downloaded Apple template and its column order; do not assume the SQL result’s header order matches it. Apple documents CSV import in [Invite external testers](https://developer.apple.com/help/app-store-connect/test-a-beta-version/invite-external-testers). Do not export consent or internal timestamps to Apple.
 
 Send TestFlight invitations manually. Update selected IDs to `invited` afterward (trigger sets `invited_at`). Mark `accepted` or `declined` manually based on verified feedback. Duplicate registrations do not reset status or silently grant marketing consent. Withdrawal sets `marketing_consent=false` and `marketing_consented_at=null`. Review registrations when a beta ends, delete them within 12 months, and remove corresponding private exports. Handle access/correction/deletion requests at support@pierrefullerlabs.com. Restrict project membership to trusted administrators. No public admin dashboard exists.
 

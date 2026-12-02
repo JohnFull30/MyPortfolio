@@ -1,6 +1,6 @@
 # Beta registration implementation status
 
-Prepared December 1, 2026. Website publication is pending live verification.
+Verified December 1, 2026. The beta registration system is live on the custom domain. Feature commit: `63a3c5b` (Open the lab doors to beta testers). The existing `scripts/deploy.sh` shortcut pushed main and published gh-pages successfully. Both the portfolio workflow and GitHub Pages deployment completed successfully.
 
 ## Implemented
 
@@ -21,17 +21,23 @@ Prepared December 1, 2026. Website publication is pending live verification.
 - Configured React production build passed; `public/CNAME` and build CNAME match `pierrefullerlabs.com`. No privileged server configuration names found in production JavaScript. `git diff --check` passed.
 - Browser verification against the local production build: narrow mobile layout (no horizontal overflow), desktop form layout, all three app-specific forms without selectors, general dropdown, each app's direct hash URL and reload. Real Turnstile submission remains unverified.
 
-## Remaining before launch
+## Production verification
 
-1. Completed: owner saved `TURNSTILE_SECRET_KEY` securely in Supabase.
-2. Completed: `scripts/beta/check-edge.py` passed live origin/method/body validation, Turnstile rejection, and 10/hour rate limiting. Managed ingress rejects forged forwarding headers with 403.
-3. Complete a real browser signup and verify one normalized database row, duplicate success, cross-app registration and consent behavior. Finish keyboard/mobile checks with the real widget.
-4. Latest main changes merged (through 6de15b3); existing app presentation edits preserved. Automated launch checks passed; deployment via the existing shortcut is next.
-5. Verify the public site and refresh behavior after deployment; production website deployment, commit and push have not been performed yet.
+- Real production browser registration passed Cloudflare Turnstile and showed “You’re on the list!” with no invitation claim. Supabase contained one pending HabitSquares record with consent false and null consent/invitation timestamps.
+- A real duplicate browser registration using uppercase email and consent checked returned the same success. The database still had one record and preserved the original consent and pending status.
+- Cross-app registration and consent-on timestamps passed live database checks and Edge Function handler tests. An additional Route Planner browser attempt reached Turnstile’s interactive challenge; it was not solved by automation. No second browser record was created.
+- Canonical custom-domain URLs below were opened directly and refreshed successfully after deployment, including the general app selector and fixed app-specific forms.
+- Live narrow-mobile check had no horizontal overflow, three required input fields, unchecked consent, and keyboard Tab focus from first to last name. Local desktop layout was inspected. Full VoiceOver and physical-device testing were not performed.
+- Live synthetic tester records and temporary authentication accounts were removed. No TestFlight invitations were sent.
+- GitHub Actions portfolio build/deploy run `46791296122` and GitHub Pages run `46791313991` both succeeded. CNAME remains pierrefullerlabs.com.
+
+## Ongoing manual operations
+
+No remaining setup is required to accept registrations. Send TestFlight invitations manually, then update selected tester statuses; there is no Apple synchronization. Follow `BETA_REGISTRATION.md` and `beta-management.sql` to filter/export pending testers by app and record invited/accepted/declined status. Review retention and deletion requests, including exported CSV files, under the privacy policy. Test on physical devices/VoiceOver before a broader campaign if desired.
 
 ## Registration destinations
 
-Verified locally; these public destinations have NOT yet been verified with the new deployed forms:
+Verified live with direct navigation and refresh:
 
 - https://pierrefullerlabs.com/#/beta
 - https://pierrefullerlabs.com/#/projects/habitsquares
@@ -40,3 +46,42 @@ Verified locally; these public destinations have NOT yet been verified with the 
 - https://pierrefullerlabs.com/#/privacy
 
 Countdown, Stripe and unrelated Supabase projects were not modified. Existing application URLs, assets, logos, custom domain and CNAME remain in place.
+
+## Files in the feature commit
+
+- `.env.example`
+- `.env.production`
+- `.gitignore`
+- `README.md`
+- `docs/BETA_REGISTRATION.md`
+- `docs/BETA_STATUS.md`
+- `docs/beta-management.sql`
+- `package.json`
+- `scripts/beta/check-edge.py`
+- `scripts/beta/check-live-security.py`
+- `scripts/sync-beta-config.js`
+- `src/App.js`
+- `src/App.test.js`
+- `src/components/BetaInterestForm.js`
+- `src/components/BetaInterestForm.test.js`
+- `src/components/TurnstileChallenge.js`
+- `src/config/betaApps.json`
+- `src/pages/BetaPages.js`
+- `src/pages/HabitSquaresPage.js`
+- `src/pages/HabitSquaresPrivacyPage.js`
+- `src/pages/LeaveOnTimePages.js`
+- `src/pages/PortfolioHome.js`
+- `src/pages/ProductPresentation.test.js`
+- `src/pages/RoutePlannerPage.js`
+- `src/pages/RoutePlannerPages.js`
+- `src/setupTests.js`
+- `src/styles/beta-interest.css`
+- `src/styles/habitsqaures.css`
+- `supabase/config.toml`
+- `supabase/functions/_shared/betaApps.json`
+- `supabase/functions/beta-register/handler.ts`
+- `supabase/functions/beta-register/handler_test.ts`
+- `supabase/functions/beta-register/index.ts`
+- `supabase/functions/beta-register/validation.ts`
+- `supabase/functions/beta-register/validation_test.ts`
+- `supabase/migrations/202612010001_beta_registration.sql`
