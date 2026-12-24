@@ -13,19 +13,6 @@ const apps = [
     href: "#/projects/routeplanner",
   },
   {
-    id: "countdown-card",
-    name: "Gender Reveal Countdown",
-    category: "For sharing the big moment",
-    status: "Available now",
-    description:
-      "Create a countdown for your celebration and give family and friends a fun way to follow along. Premium features are coming soon.",
-    image: "/countdown.jpg",
-    imageAlt: "Gender Reveal Countdown web app preview",
-    href: "https://johnfull30.github.io/countdown/",
-    linkLabel: "Open Countdown",
-    external: true,
-  },
-  {
     id: "leaveontime-card",
     name: "Leave On Time",
     category: "For getting out the door",
@@ -46,6 +33,19 @@ const apps = [
     image: "/habitsquares-icon.png",
     imageAlt: "HabitSquares app icon with a green progress grid",
     href: "#/projects/habitsquares",
+  },
+  {
+    id: "countdown-card",
+    name: "Gender Reveal Countdown",
+    category: "For sharing the big moment",
+    status: "Available now",
+    description:
+      "Create a countdown for your celebration and give family and friends a fun way to follow along. Premium features are coming soon.",
+    image: "/countdown.jpg",
+    imageAlt: "Gender Reveal Countdown web app preview",
+    href: "https://johnfull30.github.io/countdown/",
+    linkLabel: "Open Countdown",
+    external: true,
   },
 ];
 
