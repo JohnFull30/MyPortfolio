@@ -19,12 +19,12 @@ function HabitSquaresPage() {
           <p className="eyebrow">iOS habit tracker</p>
           <h1>HabitSquares</h1>
           <p className="product-subtitle">
-            A visual habit tracker powered by Apple Reminders.
+            Your habit progress, right on your Home Screen.
           </p>
           <p className="product-description">
-            Track habits with GitHub-style heatmaps. Link multiple reminders to
-            each habit and see your day turn green only when the required
-            reminders are complete.
+            Check your progress with a glance at your widgets, without opening
+            the app. Link Apple Reminders to your habits and see completed days
+            turn green.
           </p>
 
           <div className="product-actions">
@@ -39,30 +39,32 @@ function HabitSquaresPage() {
         </div>
 
         <figure className="app-screenshot">
-          <img src={`${PUBLIC}/habitsquares-app.png`} alt="HabitSquares showing habit heatmaps and the Add Habit button." />
-          <figcaption>In the app · Your habits at a glance</figcaption>
+          <img src={`${PUBLIC}/habitsquares-widgets.png`} alt="HabitSquares widgets on an iPhone Home Screen showing progress for Drink Water and Take A Walk." />
+          <figcaption>On your iPhone · Progress without opening the app</figcaption>
         </figure>
       </section>
 
       <section id="demo" className="product-section">
         <div className="section-heading">
           <p className="eyebrow">Preview</p>
-          <h2>See your habits take shape.</h2>
+          <h2>A quick glance. Your progress is right there.</h2>
           <p>
-            Your habits and the reminders behind them.
+            Spot your progress in the app and keep it visible on your Home Screen.
           </p>
         </div>
 
         <div className="screenshot-grid">
           <PreviewPanel
-            image={`${PUBLIC}/habitsquares-app.png`}
-            title="Habit heatmap"
-            description="See each habit as a simple progress card with clear daily completion."
+            image={`${PUBLIC}/habitsquares-widgets.png`}
+            title="Check your widgets, keep your flow"
+            description="See how your habits are going while you use your phone. Home Screen widgets keep the heatmaps visible without another trip into the app."
+            alt="HabitSquares Home Screen widgets showing Drink Water and Take A Walk completion grids."
           />
           <PreviewPanel
-            image={`${PUBLIC}/habitsquares-widgets.png`}
-            title="Home Screen widgets"
-            description="Keep habit progress visible from the Home Screen."
+            image={`${PUBLIC}/habitsquares-app.png`}
+            title="See consistency at a glance"
+            description="See completed days turn green, so you can spot steady routines and the days that need another try."
+            alt="HabitSquares showing Take A Walk and Drink Water progress cards with green completed days."
           />
         </div>
       </section>

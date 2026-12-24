@@ -823,3 +823,61 @@
   .product-nav-links.product-nav-with-beta { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 1rem; }
   .product-nav-with-beta a { display: inline-flex; align-items: center; min-height: 44px; }
 }
+
+/* Screenshots stay uncropped; open the originals to inspect smaller details. */
+.screenshot-frame:focus-visible, .screenshot-open:focus-visible {
+  outline: 3px solid var(--accent, #16833d);
+  outline-offset: 5px;
+}
+.screenshot-open { display: inline-block; margin-top: 1rem; text-decoration: underline; text-underline-offset: 4px; font-size: 0.95rem; }
+.preview-panel--landscape .screenshot-frame { max-width: none; border-radius: 16px; }
+.app-screenshot--landscape { width: 100%; }
+.app-screenshot--landscape img { width: 100%; max-width: 560px; border-radius: 18px; }
+@media (max-width: 760px) {
+  .screenshot-grid--landscape { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Phone screens lead the story; glanceable surfaces explain the everyday benefit. */
+.glance-section { padding-top: 0; }
+.glance-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.glance-card { padding: clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--surface-border); border-radius: 28px; background: var(--surface-soft); }
+.glance-card h3 { margin: 0 0 0.75rem; color: var(--text-strong); font-size: clamp(1.35rem, 3vw, 1.8rem); line-height: 1.15; letter-spacing: -0.035em; }
+.glance-card p:last-child { margin-bottom: 0; }
+.glance-section .glance-note { font-size: 0.9rem; margin-top: 1.25rem; }
+@media (max-width: 700px) {
+  .beta-signup-page { padding-top: 0; --product-nav-offset: 1.5rem; }
+  .beta-signup-page .product-nav { position: relative; }
+  .beta-signup-page .product-hero { display: flex; flex-direction: column; align-items: stretch; padding-top: 1.75rem; gap: 1.25rem; }
+  .beta-signup-page .product-hero-copy { display: contents; }
+  .beta-signup-page .product-hero-copy > .eyebrow { order: 0; margin: 0; }
+  .beta-signup-page .product-hero h1, .beta-signup-page .leave-on-time-title { order: 1; }
+  .beta-signup-page .route-planner-icon { display: none; }
+  .beta-signup-page .product-subtitle { order: 2; margin: 0; }
+  .beta-signup-page .product-hero > figure { order: 3; align-self: center; max-width: 100%; }
+  .beta-signup-page .product-hero > figure img { width: min(100%, 280px); }
+  .beta-signup-page .product-description { order: 4; margin: 0; }
+  .beta-signup-page .product-actions { order: 5; }
+  .glance-grid { grid-template-columns: minmax(0, 1fr); }
+  .preview-panel { border-radius: 24px; }
+}
+
+/* Edited presentation images include a complete device; never crop its screen. */
+.product-phone-preview { width: min(100%, 320px); margin-inline: auto; }
+.product-phone-preview img { display: block; width: 100%; height: auto; border: 0; border-radius: 0; object-fit: contain; box-shadow: none; }
+.product-phone-preview figcaption { max-width: 320px; margin: 0.85rem auto 0; line-height: 1.5; }
+.preview-panel--edited .screenshot-frame { background: #020e1e; border-radius: 22px; }
+.preview-panel--edited .screenshot-frame img { display: block; height: auto; object-fit: contain; }
+.preview-panel .preview-panel-note { margin: 0.9rem 0 0; font-size: 0.8rem; line-height: 1.4; color: var(--text-secondary); }
+.preview-panel--edited h3 { margin-top: 0.5rem; }
+.shared-activities { align-items: center; }
+.shared-activities .shared-activity-note { font-size: 0.9rem; }
+.activity-view-picker { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-block: 1.5rem; }
+.activity-view-picker button { min-height: 48px; padding: 0.75rem 1rem; border: 1px solid var(--surface-border); border-radius: 999px; background: var(--surface-soft); color: var(--text-primary); font: inherit; font-weight: 700; cursor: pointer; }
+.activity-view-picker button[aria-pressed="true"] { background: var(--text-strong); color: var(--page-bg-solid, #07140e); }
+.activity-view-picker button:focus-visible { outline: 3px solid var(--text-primary); outline-offset: 4px; }
+@media (prefers-color-scheme: light) {
+  .activity-view-picker button[aria-pressed="true"] { color: #fff; }
+}
+@media (max-width: 700px) {
+  .activity-view-picker button { flex: 1 1 auto; }
+}

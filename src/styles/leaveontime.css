@@ -117,3 +117,4 @@
 .leave-on-time-preview img { width: min(100%, 240px); }
 .leave-on-time-title { grid-template-columns: 64px minmax(0, 1fr); gap: 0.8rem; }
 .leave-on-time-icon { width: 64px; height: 64px; border-radius: 17px; }
+.leave-on-time-preview.product-phone-preview img { width: 100%; border: 0; border-radius: 0; box-shadow: none; }

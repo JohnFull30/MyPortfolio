@@ -3,6 +3,8 @@ import BetaInterestForm, { scrollToBetaInterest } from "../components/BetaIntere
 import ProductNav from "../components/ProductNav";
 import SupportItem from "../components/SupportItem";
 import StepCard from "../components/StepCard";
+import PreviewPanel from "../components/PreviewPanel";
+import SharedActivityPreview from "../components/SharedActivityPreview";
 
 const supportEmail = "support@pierrefullerlabs.com";
 const supportHref = `mailto:${supportEmail}?subject=Leave%20On%20Time%20Support`;
@@ -44,12 +46,12 @@ export function LeaveOnTimePage() {
             <h1>Leave On Time</h1>
           </div>
           <p className="product-subtitle">
-            Make room for the drive before your next appointment.
+            Know when to leave, with a glance at your iPhone.
           </p>
           <p className="product-description">
-            Leave On Time plans driving departures from selected Calendar
-            appointments using a saved starting address, Apple Maps driving
-            estimates and a travel buffer.
+            Keep your departure countdown in Dynamic Island or on the Lock
+            Screen while you use other apps. Driving estimates and a travel
+            buffer help you plan when to leave for Calendar appointments.
           </p>
           <div className="product-actions">
             <button type="button" className="primary-button" onClick={scrollToBetaInterest}>Join the Beta</button>
@@ -62,16 +64,42 @@ export function LeaveOnTimePage() {
             </a>
           </div>
         </div>
-        <figure className="leave-on-time-preview">
+        <figure className="leave-on-time-preview product-phone-preview">
           <img
-            src={`${process.env.PUBLIC_URL}/leaveontime-setup.png`}
-            alt="Leave On Time starting address setup screen."
+            src={`${process.env.PUBLIC_URL}/screenshots/leaveontime-lock-screen-edited.jpg`}
+            alt="Edited iPhone preview showing a sample departure countdown on a Pierre Fuller Labs logo Lock Screen."
           />
           <figcaption>
-            From the development app · Starting address setup
+            Lock Screen Live Activity · Edited preview with sample data
           </figcaption>
         </figure>
       </section>
+      <section className="product-section glance-section" aria-labelledby="departure-glance-title">
+        <div className="section-heading">
+          <p className="eyebrow">Made for a quick glance</p>
+          <h2 id="departure-glance-title">Your countdown stays close. Your day keeps moving.</h2>
+        </div>
+        <div className="screenshot-grid">
+          <PreviewPanel
+            image={`${process.env.PUBLIC_URL}/screenshots/leaveontime-dynamic-island-edited.jpg`}
+            title="Check the countdown while you use other apps"
+            description="Hold Dynamic Island to expand your departure countdown and reach the I’m Leaving and Maps controls on a compatible iPhone."
+            alt="Edited iPhone preview showing an expanded Leave On Time Dynamic Island with a sample appointment countdown and controls."
+            edited
+          />
+          <PreviewPanel
+            image={`${process.env.PUBLIC_URL}/screenshots/leaveontime-lock-screen-edited.jpg`}
+            title="See when to go before you unlock"
+            description="Your Lock Screen keeps the departure countdown close by. Tap I’m Leaving, then Confirm Leaving, to record your departure."
+            alt="Edited iPhone Lock Screen with Pierre Fuller Labs logo wallpaper and a sample Leave On Time countdown."
+            edited
+          />
+        </div>
+        <p className="glance-note">Live Activity visibility and updates depend on iOS, permissions and device state. Keep departure notifications enabled as your primary reminder.</p>
+      </section>
+
+      <SharedActivityPreview />
+
       <section id="leave-on-time-how" className="product-section split-section">
         <div>
           <p className="eyebrow">How it works</p>
@@ -98,6 +126,29 @@ export function LeaveOnTimePage() {
           <StepCard
             number="04"
             title="Confirm when you leave and review your history"
+          />
+        </div>
+      </section>
+
+      <section className="product-section" id="leave-on-time-screenshots">
+        <div className="section-heading">
+          <p className="eyebrow">Inside the app</p>
+          <h2>From the appointment to the time to leave.</h2>
+          <p>Review the departure plan in the app, or bring in a new meeting from a message or photo.</p>
+        </div>
+        <div className="screenshot-grid">
+          <PreviewPanel
+            image={`${process.env.PUBLIC_URL}/screenshots/leaveontime-departure-edited.jpg`}
+            title="See the drive, buffer and departure together"
+            description="Check the appointment and recommended departure in one place, with Maps and Calendar close at hand."
+            alt="Edited Leave On Time iPhone app preview showing a fictional morning appointment, departure time, driving estimate and travel buffer."
+            edited
+          />
+          <PreviewPanel
+            image={`${process.env.PUBLIC_URL}/screenshots/leaveontime-add-meeting.png`}
+            title="Bring meeting details into one place"
+            description="Paste a message, choose a photo or scan meeting text, then review the suggested details before saving to Calendar."
+            alt="Leave On Time Add Meeting screen with message, photo and scan options above the meeting details form."
           />
         </div>
       </section>

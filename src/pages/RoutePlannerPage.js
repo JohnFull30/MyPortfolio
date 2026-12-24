@@ -1,6 +1,8 @@
 import BetaInterestForm, { scrollToBetaInterest } from "../components/BetaInterestForm";
 import ProductNav from "../components/ProductNav";
 import StepCard from "../components/StepCard";
+import PreviewPanel from "../components/PreviewPanel";
+import SharedActivityPreview from "../components/SharedActivityPreview";
 
 const PUBLIC = process.env.PUBLIC_URL;
 
@@ -29,7 +31,7 @@ export default function RoutePlannerPage() {
           />
           <h1>Route Planner</h1>
           <p className="product-subtitle">
-            Turn a day of stops into a route you can follow.
+            Your next stop, right where you need it.
           </p>
           <p className="product-description">
             Bring the day’s jobs together, arrange the stops, see the route on
@@ -46,10 +48,37 @@ export default function RoutePlannerPage() {
             </a>
           </div>
         </div>
-        <figure className="app-screenshot">
-          <img src={`${PUBLIC}/routeplanner-icon.svg`} alt="Route Planner app icon" />
+        <figure className="app-screenshot product-phone-preview">
+          <img src={`${PUBLIC}/screenshots/routeplanner-dynamic-island-edited.jpg`} alt="Edited iPhone preview showing Route Planner’s current job and stop timer in expanded Dynamic Island." />
+          <figcaption>Dynamic Island · Edited preview with sample data</figcaption>
         </figure>
       </section>
+
+      <section className="product-section glance-section" aria-labelledby="route-glance-title">
+        <div className="section-heading">
+          <p className="eyebrow">On your iPhone</p>
+          <h2 id="route-glance-title">Keep the current stop close at hand.</h2>
+        </div>
+        <div className="screenshot-grid">
+          <PreviewPanel
+            image={`${PUBLIC}/screenshots/routeplanner-dynamic-island-edited.jpg`}
+            title="A quick check between stops"
+            description="See the current job and running stop timer in Dynamic Island on a compatible iPhone. Expand it for the job details and a shortcut to Maps."
+            alt="Edited Route Planner iPhone preview with an expanded Dynamic Island showing a fictional site visit, lot number and running stop timer."
+            edited
+          />
+          <PreviewPanel
+            image={`${PUBLIC}/screenshots/routeplanner-lock-screen-edited.jpg`}
+            title="Your current job, without finding the app"
+            description="Keep the destination, job details and time at the stop on your Lock Screen, with Open Maps ready when you need it."
+            alt="Edited iPhone Lock Screen showing a sample Route Planner current job, stop timer, job details and Open Maps button over Pierre Fuller Labs wallpaper."
+            edited
+          />
+        </div>
+        <p className="glance-note">Live Activities require a supported iPhone and an active route. iOS controls their visibility. Check your route while parked.</p>
+      </section>
+
+      <SharedActivityPreview />
 
       <section id="route-planner-how" className="product-section split-section route-planner-how">
         <div>
@@ -68,6 +97,28 @@ export default function RoutePlannerPage() {
         </div>
       </section>
 
+
+      <section className="product-section" id="route-planner-screenshots">
+        <div className="section-heading">
+          <p className="eyebrow">Inside the app</p>
+          <h2>Know what’s next before you head out.</h2>
+          <p>Example jobs from the phone-sized development web preview. The interactive route map is available in the iPhone app.</p>
+        </div>
+        <div className="screenshot-grid">
+          <PreviewPanel
+            image={`${PUBLIC}/screenshots/routeplanner-jobs-phone.jpg`}
+            title="Keep the day’s stops together"
+            description="See job names, destinations and appointment times in one list, with each address ready to open in Maps."
+            alt="Two example Route Planner jobs with addresses and appointment times."
+          />
+          <PreviewPanel
+            image={`${PUBLIC}/screenshots/routeplanner-details-phone.jpg`}
+            title="Check the details before you go"
+            description="Review or correct a job’s name, destination and appointment time before adding it to your day."
+            alt="Route Planner job details form with an example inspection name, address and time."
+          />
+        </div>
+      </section>
 
       <section className="product-section route-planner-features">
         <div className="section-heading">
