@@ -7,12 +7,12 @@ function ThemeLogo({ alt = "Pierre Fuller Labs logo", className = "", mode = "au
   return (
     <span className={classes}>
       <img
-        src={`${PUBLIC}/JF-logo-black-cutout.svg`}
+        src={`${PUBLIC}/PFL-Monogram-Black.svg`}
         alt={alt}
         className="theme-logo-image theme-logo-image--dark"
       />
       <img
-        src={`${PUBLIC}/JF-logo-white-cutout.svg`}
+        src={`${PUBLIC}/PFL-Monogram-White.svg`}
         alt=""
         aria-hidden="true"
         className="theme-logo-image theme-logo-image--light"
