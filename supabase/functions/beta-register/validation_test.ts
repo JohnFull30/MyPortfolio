@@ -10,3 +10,16 @@ Deno.test("rejects invalid input, disabled apps, honeypots, missing tokens", () 
     if (validate({ ...base, ...change }, ["habitsquares"])) throw new Error("Accepted invalid input");
   }
 });
+
+const { appId: _legacyApp, ...multiBase } = base;
+Deno.test("multiple app selections normalize to unique allowed app IDs", () => {
+  const result = validate({ ...multiBase, appIds: ["habitsquares", "routeplanner", "habitsquares"] }, ["habitsquares", "routeplanner", "leaveontime"]);
+  if (JSON.stringify(result?.app_ids) !== JSON.stringify(["habitsquares", "routeplanner"])) throw new Error("Selections not normalized");
+  if (validate(base, ["habitsquares"])?.app_ids[0] !== "habitsquares") throw new Error("Legacy appId not accepted");
+});
+Deno.test("rejects empty, malformed, conflicting, unknown or excessive app selections", () => {
+  for (const appIds of [[], null, "habitsquares", [1], ["closed"], ["habitsquares", "closed"], Array(4).fill("habitsquares")]) {
+    if (validate({ ...multiBase, appIds }, ["habitsquares", "routeplanner", "leaveontime"])) throw new Error("Invalid selection accepted");
+  }
+  if (validate({ ...base, appIds: ["routeplanner"] }, ["habitsquares", "routeplanner"])) throw new Error("Ambiguous selection accepted");
+});

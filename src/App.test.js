@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import App from "./App";
+import apps from "./config/betaApps.json";
 
 beforeEach(() => { window.scrollTo = jest.fn(); });
 afterEach(() => window.history.replaceState(null, "", "/"));
@@ -13,10 +14,10 @@ test.each(["/beta", "/projects/habitsquares", "/projects/leaveontime", "/project
   window.history.replaceState(null, "", `#${route}`);
   let view = render(<App />);
   expect(screen.getAllByRole("button", { name: "Join the Beta" })[0]).toBeInTheDocument();
-  if (route === "/beta") expect(screen.getByRole("combobox")).toBeInTheDocument();
-  else expect(screen.queryByRole("combobox")).not.toBeInTheDocument();
+  for (const app of apps) expect(screen.getByRole("checkbox", { name: app.name })).toHaveProperty("checked", route.endsWith(`/projects/${app.id}`));
   view.unmount();
   view = render(<App />);
+  for (const app of apps) expect(screen.getByRole("checkbox", { name: app.name })).toHaveProperty("checked", route.endsWith(`/projects/${app.id}`));
   expect(screen.getAllByRole("button", { name: "Join the Beta" })[0]).toBeInTheDocument();
   view.unmount();
 });

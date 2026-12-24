@@ -54,8 +54,14 @@ return async (request: Request) => {
     const challenge = await verification.json();
     const hostnames = origins.map(value => new URL(value).hostname);
     if (!challenge.success || challenge.action !== "beta-register" || !hostnames.includes(challenge.hostname)) return reply(400, "Please complete verification again");
-    const { error } = await client.from("beta_testers").insert({ ...record, marketing_consented_at: record.marketing_consent ? new Date().toISOString() : null });
-    if (error && error.code !== "23505") return reply(503, "Registration temporarily unavailable");
+    const { app_ids, ...details } = record;
+    const consentedAt = details.marketing_consent ? new Date().toISOString() : null;
+    // One row per email/app keeps dashboard filters and invitation statuses intact.
+    // A retry safely fills any missing selections after an interrupted request.
+    for (const app_id of app_ids) {
+      const { error } = await client.from("beta_testers").insert({ ...details, app_id, marketing_consented_at: consentedAt });
+      if (error && error.code !== "23505") return reply(503, "Registration temporarily unavailable");
+    }
     return reply(200, "You’re on the list!");
   } catch {
     // Never log request bodies, email addresses, tokens, or database errors.

@@ -18,3 +18,7 @@ order by created_at;
 
 -- Retention review: inspect and remove expired records under the published policy.
 -- Also review retained CSV exports, marketing lists, and Apple records.
+
+-- Multi-app registration keeps one row per person/app. For dashboard totals:
+-- select count(*) as app_registrations, count(distinct email) as unique_people
+-- from public.beta_testers;
